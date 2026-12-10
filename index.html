@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chloe Chan — Marketing, Analytics &amp; Consumer Insight</title>
+<meta name="description" content="Chloe Chan is a marketing postgraduate at The University of Hong Kong working across digital campaigns, consumer research and marketing analytics.">
+<meta property="og:title" content="Chloe Chan — Marketing, Analytics &amp; Consumer Insight">
+<meta property="og:description" content="Digital campaigns, consumer research and marketing analytics across beauty, banking and advertising.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="portrait.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F6BFF'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='600' fill='%23fff' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #15181c;
+    --ink-soft: #3d454e;
+    --muted: #6e767f;
+    --muted-light: #8a929b;
+    --line: #e8eaed;
+    --line-soft: #eef0f2;
+    --rail: #f2f3f5;
+    --card: #f5f6f8;
+    --accent: #2f6bff;
+    --accent-soft: #eaf0ff;
+    --page: #ffffff;
+    --rail-w: 272px;
+    --radius: 10px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent-soft); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* ---------- rail ---------- */
+
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 44px 28px 32px;
+    background: var(--rail);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    background: #dce0e5;
+    display: block;
+    flex: none;
+  }
+
+  .rail-name {
+    margin: 16px 0 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .rail-role {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .rail-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 5px 10px 5px 8px;
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-size: 11.5px;
+    color: var(--muted);
+    align-self: flex-start;
+  }
+
+  .dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .rail-nav {
+    margin: 30px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rail-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--muted);
+    transition: color .18s var(--ease);
+  }
+
+  .rail-nav a::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--muted-light);
+    opacity: .35;
+    flex: none;
+    transition: opacity .18s var(--ease), transform .18s var(--ease), background .18s var(--ease);
+  }
+
+  .rail-nav a:hover { color: var(--ink); }
+  .rail-nav a:hover::before { opacity: .8; }
+
+  .rail-nav a.is-active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .rail-nav a.is-active::before {
+    background: var(--accent);
+    opacity: 1;
+    transform: scale(1.35);
+  }
+
+  .rail-foot {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid #e3e5e8;
+  }
+
+  .rail-foot-label {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted-light);
+    margin-bottom: 9px;
+  }
+
+  .rail-foot a,
+  .rail-foot span {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    transition: color .18s var(--ease);
+  }
+
+  .rail-foot a:hover { color: var(--ink); }
+
+  .rail-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .rail-cv span { transition: transform .18s var(--ease); display: inline-block; }
+  .rail-cv:hover span { transform: translateX(3px); }
+
+  /* ---------- main ---------- */
+
+  .main {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 64px 60px 88px;
+    min-width: 0;
+  }
+
+  .section {
+    padding: 52px 0 0;
+    margin-top: 52px;
+    border-top: 1px solid var(--line-soft);
+    scroll-margin-top: 28px;
+  }
+
+  .section:first-of-type {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted-light);
+    margin: 0 0 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.22;
+    letter-spacing: -.025em;
+    font-weight: 600;
+    max-width: 19ch;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 18px 0 0;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .lead + .lead { margin-top: 12px; }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .portrait { margin: 0; }
+
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 14px;
+    background: var(--card);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .metric {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 15px 16px 14px;
+    transition: background .2s var(--ease);
+  }
+
+  .metric:hover { background: #eff1f4; }
+
+  .metric-label {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .metric-value {
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-note {
+    font-size: 10.5px;
+    color: var(--muted-light);
+    margin-top: 3px;
+  }
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+  }
+
+  .section-note {
+    margin: 0 0 26px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ---------- experience ---------- */
+
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .role:first-of-type { padding-top: 4px; }
+  .role:last-of-type { border-bottom: 0; padding-bottom: 0; }
+
+  .role-org {
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .role-title {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .role-meta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted-light);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+
+  .role-meta .place { display: block; margin-top: 2px; }
+
+  .bullets {
+    grid-column: 1 / -1;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 64ch;
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: 17px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+
+  .bullets li:last-child { margin-bottom: 0; }
+
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: .66em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c2c9d2;
+  }
+
+  strong { font-weight: 600; color: var(--ink); }
+
+  /* ---------- projects ---------- */
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+
+  .project:hover {
+    border-color: #cfd5dc;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px -12px rgba(21, 24, 28, .35);
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .year {
+    font-size: 11px;
+    color: var(--muted-light);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .project h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .project-role {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .project p {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .project-stat {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .project-stat b {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- education ---------- */
+
+  .edu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .edu:first-of-type { padding-top: 4px; }
+  .edu:last-of-type { border-bottom: 0; padding-bottom: 0; }
+
+  .edu-degree {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .edu-detail {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    max-width: 66ch;
+  }
+
+  .edu-detail span { color: var(--muted-light); }
+
+  /* ---------- leadership ---------- */
+
+  .rows { display: flex; flex-direction: column; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .row:first-child { padding-top: 2px; }
+  .row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .row-title { font-size: 14px; font-weight: 600; }
+  .row-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .row-meta {
+    font-size: 11.5px;
+    color: var(--muted-light);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+
+  /* ---------- skills ---------- */
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .skill-col h3 {
+    margin: 0 0 9px;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted-light);
+    font-weight: 500;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    font-size: 12px;
+    line-height: 1;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--ink-soft);
+  }
+
+  .langs { margin: 0; padding: 0; list-style: none; }
+
+  .langs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    padding: 5px 0;
+    color: var(--ink-soft);
+  }
+
+  .langs li span { color: var(--muted-light); font-size: 11.5px; }
+
+  .credits { margin-top: 34px; display: grid; gap: 12px; }
+
+  .credit {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .credit:first-child { border-top: 0; padding-top: 0; }
+
+  .credit dt {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted-light);
+    padding-top: 3px;
+  }
+
+  .credit dd { margin: 0; }
+
+  /* ---------- footer ---------- */
+
+  .contact {
+    margin-top: 56px;
+    padding: 32px;
+    background: var(--card);
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+  }
+
+  .contact-copy { min-width: 0; }
+
+  .contact h2 { font-size: 19px; }
+
+  .contact p {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--ink);
+    color: #fff;
+    transition: background .18s var(--ease), transform .18s var(--ease);
+  }
+
+  .btn:hover { background: #2b3138; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid #d6dae0;
+  }
+
+  .btn-ghost:hover { background: var(--page); border-color: #c3c9d1; }
+
+  .page-foot {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted-light);
+  }
+
+  /* ---------- reveal ---------- */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .55s var(--ease), transform .55s var(--ease);
+  }
+
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: .01ms !important; }
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 1040px) {
+    .main { padding: 48px 40px 72px; }
+    h1 { font-size: 34px; }
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+
+    .rail {
+      position: static;
+      height: auto;
+      padding: 26px 24px 20px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      overflow: visible;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .portrait { display: none; }
+
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+    .avatar { width: 48px; height: 48px; }
+
+    .rail-name { margin: 0; font-size: 16px; }
+    .rail-role { margin: 3px 0 0; font-size: 12.5px; }
+    .rail-status { display: none; }
+
+    .rail-nav {
+      margin: 20px -24px 0;
+      padding: 0 24px 2px;
+      flex-direction: row;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .rail-nav::-webkit-scrollbar { display: none; }
+
+    .rail-nav a {
+      padding: 6px 0;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .rail-nav a::before { display: none; }
+
+    .rail-nav a.is-active {
+      border-bottom-color: var(--accent);
+    }
+
+    .rail-foot { display: none; }
+
+    .main { padding: 40px 24px 64px; }
+  }
+
+  @media (max-width: 720px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skills { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    h1 { font-size: 30px; max-width: none; }
+    .lead { font-size: 15px; }
+    .section { padding-top: 40px; margin-top: 40px; }
+    .contact { padding: 24px; }
+  }
+
+  @media (max-width: 560px) {
+    .role, .edu, .row { grid-template-columns: minmax(0, 1fr); }
+    .role-meta, .row-meta { text-align: left; padding-top: 6px; }
+    .role-meta .place { display: inline; margin-left: 8px; }
+    .credit { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .credit dt { padding-top: 0; }
+    h1 { font-size: 27px; }
+    .metric-value { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="rail">
+    <div class="rail-head">
+      <img class="avatar" src="avatar.png" alt="Chloe Chan" width="56" height="56">
+      <div>
+        <p class="rail-name">Chloe Chan</p>
+        <p class="rail-role">MSc Marketing, HKU<br>Hong Kong SAR</p>
+      </div>
+    </div>
+
+    <div class="rail-status">
+      <span class="dot-live" aria-hidden="true"></span>
+      Graduating Aug 2026
+    </div>
+
+    <nav class="rail-nav" aria-label="Sections">
+      <a href="#overview" class="is-active">Overview</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#skills">Skills</a>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="rail-foot-label">Contact</div>
+      <a href="mailto:chloe.chan.marketing@hku.com">chloe.chan.marketing@hku.com</a>
+      <a href="tel:+85251234567">+852 5123 4567</a>
+      <a href="https://linkedin.com/in/chloe-chan-marketing-demo" target="_blank" rel="noopener">linkedin.com/in/chloe-chan-marketing</a>
+      <a class="rail-cv" href="Chloe_Chan_CV.docx" download>Download CV <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="section" id="overview">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Profile</p>
+          <h1>I turn campaign data into brand decisions.</h1>
+
+          <p class="lead">Marketing postgraduate with academic training from The University of Hong Kong and The Hong Kong University of Science and Technology. Experienced in digital campaigns, consumer research, social media strategy and marketing analytics across beauty, banking and advertising.</p>
+          <p class="lead">I am at my best translating customer data into practical brand and growth recommendations — and then building the content that tests them.</p>
+        </div>
+
+        <figure class="portrait">
+          <img src="portrait.png" alt="Chloe Chan" width="480" height="600">
+        </figure>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Social impressions</div>
+          <div class="metric-value">1.2M</div>
+          <div class="metric-note">L'Or&eacute;al launch, 2025</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Acquisition cost</div>
+          <div class="metric-value">&minus;18%</div>
+          <div class="metric-note">Projected, HKU project</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Email open rate</div>
+          <div class="metric-value">+11%</div>
+          <div class="metric-note">A/B winner, HSBC 2024</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Organic followers</div>
+          <div class="metric-value">6,800</div>
+          <div class="metric-note">Hidden Hong Kong</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="experience">
+      <h2>Experience</h2>
+      <p class="section-note">In-house brand, financial services, agency and independent retail — four views of the same customer.</p>
+
+      <article class="role">
+        <div>
+          <div class="role-org">L'Or&eacute;al Hong Kong</div>
+          <div class="role-title">Marketing Intern — Consumer Products Division</div>
+        </div>
+        <div class="role-meta">Jun &ndash; Aug 2025<span class="place">Hong Kong SAR</span></div>
+        <ul class="bullets">
+          <li>Supported integrated campaigns across Instagram, YouTube, TikTok and retail channels; analysed weekly sales and media performance from more than 80 retail locations.</li>
+          <li>Coordinated product seeding with 35 micro-influencers and tracked reach, engagement and earned content.</li>
+          <li>Helped deliver a product launch that generated <strong>1.2M social impressions</strong> and exceeded its engagement target by <strong>24%</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div>
+          <div class="role-org">HSBC Hong Kong</div>
+          <div class="role-title">Digital Marketing Intern — Wealth and Personal Banking</div>
+        </div>
+        <div class="role-meta">Jun &ndash; Aug 2024<span class="place">Hong Kong SAR</span></div>
+        <ul class="bullets">
+          <li>Built weekly dashboards covering impressions, click-through rates, conversion rates and cost per acquisition for youth acquisition campaigns.</li>
+          <li>Supported A/B tests on email subject lines and landing-page calls to action; the winning email increased open rate by <strong>11%</strong> and click-through rate by <strong>7%</strong>.</li>
+          <li>Analysed more than 1,500 survey responses and summarised customer pain points for the digital product team.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div>
+          <div class="role-org">Ogilvy Hong Kong</div>
+          <div class="role-title">Account Management Intern</div>
+        </div>
+        <div class="role-meta">Jun &ndash; Aug 2023<span class="place">Hong Kong SAR</span></div>
+        <ul class="bullets">
+          <li>Prepared competitor reviews, audience profiles, creative briefs and post-campaign reports for consumer and hospitality clients.</li>
+          <li>Monitored online conversations and translated cultural trends into weekly social-listening summaries.</li>
+          <li>Presented a Gen Z content proposal; two recommended formats were incorporated into the final campaign plan.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div>
+          <div class="role-org">Harbour &amp; Pine Coffee</div>
+          <div class="role-title">Part-time Social Media and Community Assistant</div>
+        </div>
+        <div class="role-meta">Sep 2022 &ndash; May 2023<span class="place">Hong Kong SAR</span></div>
+        <ul class="bullets">
+          <li>Planned bilingual Instagram and Xiaohongshu content, growing Instagram followers from <strong>2,800 to 4,600</strong> in eight months.</li>
+          <li>Launched a user-generated-content campaign that attracted more than 170 customer posts and organised two community events for 120+ participants.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section reveal" id="projects">
+      <h2>Selected projects</h2>
+      <p class="section-note">Research, content and analytics — usually in the same project.</p>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-top">
+            <span class="tag">Research</span>
+            <span class="year">2026</span>
+          </div>
+          <h3>Hong Kong sustainable fashion consumer study</h3>
+          <p class="project-role">Team lead &middot; HKU marketing analytics project</p>
+          <p>Designed a bilingual survey with 420 valid responses and used SPSS for factor, cluster and regression modelling. Identified four consumer segments and recommended differentiated messages, channels and offers.</p>
+          <div class="project-stat"><b>420</b> valid responses</div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <span class="tag">Content</span>
+            <span class="year">2023 &ndash;</span>
+          </div>
+          <h3>&ldquo;Hidden Hong Kong&rdquo; content campaign</h3>
+          <p class="project-role">Personal creative project</p>
+          <p>A bilingual neighbourhood and street-photography account. Produced 90+ short videos and photo stories, building an audience around places most people walk past.</p>
+          <div class="project-stat"><b>6,800+</b> organic followers</div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <span class="tag">Analytics</span>
+            <span class="year">2025</span>
+          </div>
+          <h3>Gen Z beauty trends dashboard</h3>
+          <p class="project-role">Independent analytics project</p>
+          <p>Cleaned public social engagement data and built a Tableau dashboard comparing beauty topics, formats and engagement, then turned it into a three-month content strategy focused on high-save tutorials.</p>
+          <div class="project-stat"><b>Tableau</b> &middot; public social data</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="education">
+      <h2>Education</h2>
+      <p class="section-note">Marketing theory, measured against real campaign data.</p>
+
+      <article class="edu">
+        <div>
+          <div class="role-org">The University of Hong Kong &mdash; HKU Business School</div>
+          <div class="edu-degree">Master of Science in Marketing</div>
+        </div>
+        <div class="role-meta">Sep 2025 &ndash; Aug 2026<span class="place">Hong Kong SAR</span></div>
+        <p class="edu-detail">Focus areas: Digital Marketing, Consumer Insights, Marketing Analytics, CRM and Brand Management. Recipient of the HKU Business School MSc Entrance Scholarship.</p>
+        <p class="edu-detail"><span>Consulting project &mdash;</span> segmented Gen Z customers for a sustainable fashion start-up and proposed a creator-led campaign projected to reduce acquisition cost by 18%.</p>
+      </article>
+
+      <article class="edu">
+        <div>
+          <div class="role-org">The Hong Kong University of Science and Technology</div>
+          <div class="edu-degree">Bachelor of Business Administration in Management; Minor in Marketing</div>
+        </div>
+        <div class="role-meta">Sep 2021 &ndash; Jun 2025<span class="place">Hong Kong SAR</span></div>
+        <p class="edu-detail">CGA 3.65 / 4.30 &middot; Dean&rsquo;s List 2022&ndash;23 and 2023&ndash;24. Final-year project: <em>How short-form video influences purchase intention among Gen Z consumers in Hong Kong</em>.</p>
+        <p class="edu-detail"><span>Exchange &mdash;</span> Copenhagen Business School, Jan&ndash;May 2024, studying sustainable marketing and international branding.</p>
+      </article>
+    </section>
+
+    <section class="section reveal" id="leadership">
+      <h2>Leadership &amp; community</h2>
+      <p class="section-note">Mostly unpaid, mostly where the communication skills came from.</p>
+
+      <div class="rows">
+        <article class="row">
+          <div>
+            <div class="row-title">HKU Marketing Society</div>
+            <div class="row-sub">Vice President, External Relations &mdash; led a six-member team, developed industry partnerships and delivered four events attended by more than 300 students.</div>
+          </div>
+          <div class="row-meta">2025 &ndash; 2026</div>
+        </article>
+
+        <article class="row">
+          <div>
+            <div class="row-title">InspiringHK Sports Foundation</div>
+            <div class="row-sub">Volunteer communications assistant &mdash; photographs community programmes and creates bilingual participant stories and social media content.</div>
+          </div>
+          <div class="row-meta">2024 &ndash;</div>
+        </article>
+
+        <article class="row">
+          <div>
+            <div class="row-title">HKUST Business Students&rsquo; Union</div>
+            <div class="row-sub">Marketing officer &mdash; managed campaign materials for student events and career workshops, helping increase registrations by 30%.</div>
+          </div>
+          <div class="row-meta">2022 &ndash; 2023</div>
+        </article>
+
+        <article class="row">
+          <div>
+            <div class="row-title">Enactus HKUST</div>
+            <div class="row-sub">Project member &mdash; created Cantonese social media guides and introductory digital-marketing workshops for neighbourhood retailers.</div>
+          </div>
+          <div class="row-meta">2021 &ndash; 2022</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="skills">
+      <h2>Skills, credentials &amp; interests</h2>
+      <p class="section-note">Tools I reach for, and the things I do when nobody is asking for a report.</p>
+
+      <div class="skills">
+        <div class="skill-col">
+          <h3>Marketing &amp; analytics</h3>
+          <ul class="chips">
+            <li>Campaign planning</li>
+            <li>CRM</li>
+            <li>GA4</li>
+            <li>Excel</li>
+            <li>Power BI</li>
+            <li>Tableau</li>
+            <li>SPSS</li>
+            <li>SQL</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Creative &amp; research</h3>
+          <ul class="chips">
+            <li>Canva</li>
+            <li>Figma</li>
+            <li>Photoshop</li>
+            <li>Qualtrics</li>
+            <li>Social listening</li>
+            <li>Photography</li>
+            <li>Short-form video</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Languages</h3>
+          <ul class="langs">
+            <li>Cantonese <span>Native</span></li>
+            <li>English <span>Professional</span></li>
+            <li>Mandarin <span>Professional</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <dl class="credits">
+        <div class="credit">
+          <dt>Certifications</dt>
+          <dd>Google Analytics Certification (2025) &middot; Meta Certified Digital Marketing Associate (2025) &middot; HubSpot Content Marketing (2024)</dd>
+        </div>
+        <div class="credit">
+          <dt>Awards</dt>
+          <dd>HKU MSc Entrance Scholarship (2025) &middot; HKUST Marketing Case Competition, First Runner-up (2024) &middot; HKUST Dean&rsquo;s List</dd>
+        </div>
+        <div class="credit">
+          <dt>Interests</dt>
+          <dd>Street photography &middot; trail running &middot; specialty coffee &middot; sustainable fashion &middot; travel journaling &middot; independent bookstores</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="contact reveal">
+      <div class="contact-copy">
+        <h2>Let&rsquo;s talk</h2>
+        <p>Open to marketing, brand and analytics roles in Hong Kong from September 2026 — and to conversations about consumer research, content or anything in between.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:chloe.chan.marketing@hku.com">Email me</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/chloe-chan-marketing-demo" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="Chloe_Chan_CV.docx" download>Download CV</a>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <span>&copy; <span id="year">2026</span> Chloe Chan</span>
+      <span>Hong Kong SAR</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.rail-nav a'));
+    var sections = links
+      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+      .filter(Boolean);
+
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('is-active', on);
+        if (on) { a.setAttribute('aria-current', 'true'); }
+        else { a.removeAttribute('aria-current'); }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var visible = {};
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          visible[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
+        });
+        var best = null;
+        var bestRatio = 0;
+        sections.forEach(function (s) {
+          var r = visible[s.id] || 0;
+          if (r > bestRatio) { bestRatio = r; best = s.id; }
+        });
+        if (best) { setActive(best); }
+      }, {
+        rootMargin: '-15% 0px -55% 0px',
+        threshold: [0, 0.15, 0.4, 0.75, 1]
+      });
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var ro = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            ro.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+      reveals.forEach(function (el) { ro.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
